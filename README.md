@@ -45,7 +45,7 @@ I'm CCNA certified and transitioning from retail into IT. I built this lab to le
 ![Domain controller VM](Images/WS2022-DC.png)
 *Windows Server 2022 VM (DC01) running in VMware Workstation.*
 
-![Windows 11 client VM](testt)
+![Windows 11 client VM](Images/Win11.png)
 *Win11-Client1 and WS2022-DC in the VMware Workstation library.*
 
 ## Phase 1: Virtual Machines
@@ -258,12 +258,12 @@ Path: `Computer Configuration > Policies > Windows Settings > Security Settings 
 | Account lockout duration | 30 minutes |
 | Reset account lockout counter after | 30 minutes |
 
-![Account lockout policy](Images/GPO-Account_lock.png)
+![Account lockout policy](Images/GPO-Account-lock.png)
 *Account lockout policy in the Default Domain Policy.*
 
 **Test:** From the Windows 11 client, I entered a wrong password repeatedly for a test user. After 5 failed attempts the account was locked out, and Windows showed the lockout message:
 
-![Locked out user](Images/GPO-User_locked.png)
+![Locked out user](Images/GPO-User-locked.png)
 *The account is locked out after exceeding the threshold.*
 
 I then resolved it using the unlock steps from [Help Desk Scenario 2](#2-account-is-locked-out).
