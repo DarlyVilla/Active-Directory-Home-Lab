@@ -42,10 +42,10 @@ I'm CCNA certified and transitioning from retail into IT. I built this lab to le
 - File shares (HR and Finance) with group-based NTFS permissions
 - Group Policy for password and lockout rules, automatic drive mapping, and Control Panel restrictions
 
-![Domain controller VM](screenshots/TortugaVerde.png)
+![Domain controller VM](Images/WS2022-DC.png)
 *Windows Server 2022 VM (DC01) running in VMware Workstation.*
 
-![Windows 11 client VM](screenshots/VM_Windows.png)
+![Windows 11 client VM](testt)
 *Win11-Client1 and WS2022-DC in the VMware Workstation library.*
 
 ## Phase 1: Virtual Machines
@@ -55,7 +55,7 @@ I'm CCNA certified and transitioning from retail into IT. I built this lab to le
 2. Created a second VM, assigned hardware, and installed **Windows Server 2022**.
    - Installed the Active Directory Domain Services role.
 
-![Active Directory installed](screenshots/ADinstalled.png)
+![Active Directory installed](Images/ADinstalled.png)
 *Active Directory Administrative Center after the installation.*
 
 ## Phase 2: Domain Controller Configuration
@@ -69,7 +69,7 @@ I'm CCNA certified and transitioning from retail into IT. I built this lab to le
    - Subnet mask: `255.255.255.0`
    - This address sits below the DHCP range (`192.168.71.128` to `192.168.71.254`), so it can never be handed out to another machine.
 
-![VMware DHCP settings](screenshots/WS2022DHCP_Range.png)
+![VMware DHCP settings](Images/WS2022DHCP_Range.png)
 *DHCP settings for the `vmnet1` lab network in VMware's Virtual Network Editor (30-minute default lease, 2-hour max lease).*
 
 4. Installed Active Directory Domain Services.
@@ -95,7 +95,7 @@ I created two Organizational Units (OUs) to keep the directory organized:
 2. Enter first name, last name, and user logon name.
 3. Set an initial password and leave **"User must change password at next logon"** checked.
 
-![Creating the first user](screenshots/FirstUser.png)
+![Creating the first user](Images/FirstUser.png)
 *New user object created in `LAB.LOCAL/Accounts`.*
 
 ## Joining the Windows 11 Client to the Domain
@@ -105,12 +105,12 @@ I created two Organizational Units (OUs) to keep the directory organized:
 3. Authenticate with a domain account that has permission to join machines.
 4. Restart. The computer now appears in Active Directory.
 
-![Welcome to the LAB.LOCAL domain](screenshots/firtsMachineLabLocal.png)
+![Welcome to the LAB.LOCAL domain](Images/firtsMachineLabLocal.png)
 *Successful domain join.*
 
 After joining, domain users can sign in from the Windows 11 machine. New users are prompted to change their password at first logon:
 
-![First login with password change prompt](screenshots/UserFirstLogin.png)
+![First login with password change prompt](Images/UserFirstLogin.png)
 *Domain user signing in from the client.*
 
 ## Phase 4: Help Desk Scenarios
@@ -127,10 +127,10 @@ These are the scenarios I practiced, with the steps I followed and how I verifie
 
 **Verification:** On the Windows 11 client, the user signed in with the temporary password and was prompted to set a new one.
 
-![Reset password dialog](screenshots/ResetPassword.png)
+![Reset password dialog](Images/ResetPassword.png)
 *Resetting a user's password in AD Users and Computers.*
 
-![Client prompts for a new password](screenshots/ResetPassword1.png)
+![Client prompts for a new password](Images/ResetPassword1.png)
 *The client asks the user to choose a new password at sign-in.*
 
 ### 2. Account is locked out
@@ -140,7 +140,7 @@ These are the scenarios I practiced, with the steps I followed and how I verifie
 3. Check **Unlock account** and apply.
 4. Ask the user whether they remember their password. If not, reset it (see scenario 1).
 
-![Unlock account](screenshots/UnlockAccount.png)
+![Unlock account](Images/UnlockAccount.png)
 *The Unlock account option on the Account tab.*
 
 ### 3. Disable or enable an account
@@ -151,7 +151,7 @@ Used when someone is on extended vacation or leave and should not have access to
 2. Open **Properties, Account**.
 3. Under Account options, check **Account is disabled** to disable, or uncheck it to enable.
 
-![Disabled account](screenshots/EnableDisableAccount.png)
+![Disabled account](Images/EnableDisableAccount.png)
 *An account with "Account is disabled" checked.*
 
 ### 4. Account expiration (contractors and temporary staff)
@@ -162,7 +162,7 @@ Active Directory can expire an account automatically on a set date, which is use
 2. Open **Properties, Account**.
 3. Under **Account expires**, choose **End of** and select a date.
 
-![Account expiration](screenshots/AccountExpiration.png)
+![Account expiration](Images/AccountExpiration.png)
 *Account set to expire on January 10, 2027.*
 
 > **Security note:** If a user calls asking to have their account re-enabled and it has an expiration date set, do **not** extend or enable it on the user's request alone. Only do so when a manager or HR requests it.
@@ -173,7 +173,7 @@ Active Directory can expire an account automatically on a set date, which is use
 2. Open **Properties, Member Of**.
 3. Click **Add**, type the group name, then **Apply**.
 
-![Member Of tab](screenshots/AddToaGroup.png)
+![Member Of tab](Images/AddToaGroup.png)
 *User added to the `HR` security group (in addition to Domain Users).*
 
 ## File Shares and Permissions
@@ -202,7 +202,7 @@ Result: members of the `HR` group can create, modify, and delete files and folde
 
 The `Finance` share follows the same pattern, using the `Finance` security group.
 
-![HR folder NTFS permissions](screenshots/PermissionsHR.png)
+![HR folder NTFS permissions](Images/PermissionsHR.png)
 *`LAB\HR` group with Modify permission on the HR folder.*
 
 **Mapping the share manually on the client:**
@@ -211,10 +211,10 @@ The `Finance` share follows the same pattern, using the `Finance` security group
 2. Enter the path to the share (`\\LAB.LOCAL\HR`), or browse for it.
 3. Choose a drive letter and finish.
 
-![Map network drive](screenshots/MapPermissions.png)
+![Map network drive](Images/MapPermissions.png)
 *Browsing to the `hr` share under `LAB.LOCAL`.*
 
-![Mapped HR drive](screenshots/HR_Folders.png)
+![Mapped HR drive](Images/HR_Folders.png)
 *The share mapped as drive `H:` showing the `HR_Forms` and `Resumes` folders.*
 
 Mapping drives by hand doesn't scale, so I automated it with Group Policy (next section).
@@ -245,7 +245,7 @@ Path: `Computer Configuration > Policies > Windows Settings > Security Settings 
 | Password must meet complexity requirements | Enabled |
 | Store passwords using reversible encryption | Disabled |
 
-![Password policy](screenshots/GPO-Password.png)
+![Password policy](Images/GPO-Password.png)
 *Password policy configured in the Default Domain Policy.*
 
 ### 2. Account lockout policy
@@ -258,12 +258,12 @@ Path: `Computer Configuration > Policies > Windows Settings > Security Settings 
 | Account lockout duration | 30 minutes |
 | Reset account lockout counter after | 30 minutes |
 
-![Account lockout policy](screenshots/GPO-Account_lock.png)
+![Account lockout policy](Images/GPO-Account_lock.png)
 *Account lockout policy in the Default Domain Policy.*
 
 **Test:** From the Windows 11 client, I entered a wrong password repeatedly for a test user. After 5 failed attempts the account was locked out, and Windows showed the lockout message:
 
-![Locked out user](screenshots/GPO-User_locked.png)
+![Locked out user](Images/GPO-User_locked.png)
 *The account is locked out after exceeding the threshold.*
 
 I then resolved it using the unlock steps from [Help Desk Scenario 2](#2-account-is-locked-out).
@@ -280,12 +280,12 @@ Instead of mapping network drives by hand, I used Group Policy Preferences.
 
 Both GPOs are linked to the same OU, but item-level targeting means each user only receives the drive for the group they belong to.
 
-![GPOs linked to the Accounts OU](screenshots/GPO-MapFinance.png)
+![GPOs linked to the Accounts OU](Images/GPO-MapFinance.png)
 *The drive mapping GPOs linked to the `Accounts` OU in Group Policy Management.*
 
 **Test:** Signing in as a user in the `Finance` group mapped the `F:` drive automatically, with no manual steps.
 
-![Finance drive mapped automatically](screenshots/GPO-USR-finance.png)
+![Finance drive mapped automatically](Images/GPO-USR-finance.png)
 *The Finance share mapped as `F:` by Group Policy, showing the `Payslips` folder.*
 
 ### 4. Restrict Control Panel
@@ -301,7 +301,7 @@ gpupdate /force
 gpresult /r
 ```
 
-![gpresult output](screenshots/GPO-USR_Restrict_CP.png)
+![gpresult output](Images/GPO-USR_Restrict_CP.png)
 *`gpresult /r` shows the user in `OU=Accounts` with all three user GPOs applied, and the user's security group memberships (including `Finance`).*
 
 All three GPOs show as applied because they are linked to the user's OU. The drive-map GPOs then use item-level targeting to decide which drive each user receives.
@@ -313,7 +313,7 @@ Running two Windows VMs simultaneously on a thin-and-light laptop surfaced sever
 ### 1. VirtualBox Performance Throttling vs. Windows Security (VBS/Hyper-V)
 I originally built the lab in VirtualBox, but severe CPU throttling made Windows Server 2022 nearly unusable (indicated by VirtualBox's green turtle icon). Windows Security features on my host machine—specifically **Core Isolation / Memory Integrity** and Virtualization-Based Security (VBS)—prevented VirtualBox from accessing hardware virtualization (`VT-x`) directly. Rather than permanently lowering host security or fighting firmware-level VBS locks, I migrated the lab to **VMware Workstation Pro**, which runs natively alongside Windows Hyper-V/VBS at full speed.
 
-![Core isolation settings](screenshots/CoreIsolatio.png)
+![Core isolation settings](Images/CoreIsolatio.png)
 *Windows Security, Core isolation settings I was working with while troubleshooting.*
 
 ### 2. Thermal Maintenance and RAM Upgrade Diagnostics
@@ -328,7 +328,7 @@ Running both VMs on my laptop's factory **12 GB RAM** (8 GB Micron + 4 GB SK Hyn
 
 **VirtualBox vs. Windows Security.** I originally built the lab in VirtualBox, but ran into conflicts with Windows Security features on my host machine (Core isolation / Memory integrity, which use virtualization-based security). Rather than lowering the security settings on my host, I migrated the lab to **VMware Workstation**, which worked well alongside them.
 
-![Core isolation settings](screenshots/CoreIsolatio.png)
+![Core isolation settings](Images/CoreIsolatio.png)
 *Windows Security, Core isolation settings I was working with while troubleshooting.*
 
 ### 4. I can't find teh coputer OU
